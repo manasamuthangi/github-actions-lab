@@ -1,6 +1,3 @@
-mkdir -p .github/workflows
-
-cat << 'EOF' > .github/workflows/ci.yml
 name: Week 7 - First CI Pipeline
 
 on:
@@ -33,4 +30,3 @@ jobs:
             echo "TEST FAILED!"
             exit 1
           fi
-EOF
