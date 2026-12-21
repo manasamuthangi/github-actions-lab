@@ -1,0 +1,36 @@
+mkdir -p .github/workflows
+
+cat << 'EOF' > .github/workflows/ci.yml
+name: Week 7 - First CI Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Run application script
+        run: python3 app.py
+
+      - name: Verify output
+        run: |
+          OUTPUT=$(python3 app.py)
+          echo "Captured: $OUTPUT"
+          if [[ "$OUTPUT" == *"CI/CD pipeline is active"* ]]; then
+            echo "TEST PASSED!"
+          else
+            echo "TEST FAILED!"
+            exit 1
+          fi
+EOF
